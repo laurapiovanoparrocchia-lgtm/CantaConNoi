@@ -199,7 +199,7 @@ document.querySelectorAll('.f').forEach(b => b.addEventListener('click', () => {
 
 season(); staff(); loadAvvisi();
 document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--band').trim() || '#3f2259';
-fetch('canti.json').then(r => r.json()).then(d => {
+fetch('canti.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
   C = d; C.forEach(r => { r.k = norm(r[0]); }); C.sort((a, b) => a.k.localeCompare(b.k, 'it')); renderList();
 }).catch(() => { $('list').innerHTML = '<p class="empty">Non riesco a caricare i canti. Controlla la connessione e riapri.</p>'; });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
