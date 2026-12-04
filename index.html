@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Canta con noi – Castiglione T.se</title>
+<meta name="description" content="Testi, spartiti e accordi del coro di Castiglione Torinese, e gli avvisi della settimana.">
+<meta name="theme-color" content="#3f2259">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Canta con noi">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
+<style>
+/* VOICE everyday, raccolta del coro parrocchiale
+   IDEA il libretto dei canti: fascia nel colore del tempo liturgico con il pentagramma, poi l'indice con il numero del libretto in margine
+   PICTURE pentagramma con note sparse che attraversa la fascia
+   COLOUR bianco, inchiostro quasi nero, colore liturgico calcolato dalla data, oro per gli avvisi
+   TYPE Roboto in tutti i pesi
+   LAYOUT fascia, avvisi, barra di ricerca fissa, indice; su telefono tutto in colonna */
+:root{color-scheme:light dark;--font:Roboto,Ebrima,"Segoe UI",system-ui,sans-serif;--acc-l:#4b2a6b;--acc-d:#c3a6e0;--acc:light-dark(var(--acc-l),var(--acc-d));--bg:light-dark(#ffffff,#16121b);--ink:light-dark(#1d1a22,#efeaf3);--mute:light-dark(#6b6475,#a79fb2);--band:#3f2259;--gold:light-dark(#f6ecd2,#3a3022);--gold-ink:light-dark(#5a4212,#f0d9a6);--line:light-dark(#e8e3ee,#2d2735);--chip:light-dark(#f2edf7,#251e2d);--bar:light-dark(rgba(255,255,255,.94),rgba(22,18,27,.94))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);margin:0;overflow-x:clip}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+header{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem);padding-bottom:1.8rem;position:relative;overflow:hidden}
+header svg{position:absolute;inset:0;width:100%;height:100%}
+header .wrap{position:relative}
+h1{font:900 clamp(34px,6vw,52px)/1.05 var(--font);letter-spacing:-.02em;margin:0 0 .5rem}
+h1 span{display:block;font-weight:400;font-size:.5em;letter-spacing:0;margin-top:.3em;color:#f1eaf6}
+#season{display:inline-block;font-weight:500;font-size:14px;background:rgba(255,255,255,.16);border-radius:999px;padding:3px 12px;margin-bottom:12px}
+header p{margin:0;color:#e4d8ef;font-size:17px}
+h2{font:700 22px/1.2 var(--font);margin:0 0 12px;color:var(--acc)}
+.avv{background:var(--gold);color:var(--gold-ink);border-radius:10px;padding:16px 18px;margin:28px 0 8px}
+.avv h2{color:var(--gold-ink)}
+.avv ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.avv li{display:grid;grid-template-columns:max-content 1fr auto;gap:12px;align-items:baseline}
+.avv time{font-weight:700;white-space:nowrap}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:var(--bar);backdrop-filter:blur(6px);padding-block:12px;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:3}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input{font:16px var(--font);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+#q{flex:1 1 240px}
+.f{font:500 14px var(--font);border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.f[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+#count{color:var(--mute);font-size:14px;margin-left:auto;white-space:nowrap}
+.letter{font:900 22px var(--font);color:var(--acc);margin:22px 0 2px;padding-left:56px}
+.song{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.song .links,.song .none{grid-column:2}
+.gap{display:none}
+@media(min-width:1080px){.song{grid-template-columns:44px minmax(0,1fr) auto;gap:0 16px;padding:10px 0}.song .links,.song .none{grid-column:3;margin-top:0}.song .links{display:grid;grid-template-columns:86px 74px 86px 60px 92px 66px 86px;gap:8px}.song .links a{justify-content:center;padding-inline:6px}.song .gap{display:block}.song .none{width:598px}}
+.num{font:500 15px/1.6 var(--font);font-variant-numeric:tabular-nums;color:var(--mute);text-align:right;white-space:nowrap;padding-top:2px}
+.t{font:700 18px/1.3 var(--font)}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.links a{font:500 14px var(--font);background:var(--bg);color:var(--acc);border:1.5px solid var(--acc);border-radius:6px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 14%,transparent);transition:background .12s,color .12s}
+.links a:hover,.links a:focus-visible{background:var(--acc);color:var(--bg)}
+.links a:active{transform:translateY(1px);box-shadow:none}
+.links a svg{width:12px;height:12px;fill:currentColor}
+.none{color:var(--mute);font-size:14px;margin-top:4px}
+.empty{color:var(--mute);padding:28px 0}
+main{padding-bottom:56px}
+footer{color:var(--mute);font-size:14px;padding-block:24px 40px;border-top:1px solid var(--line)}
+@media(max-width:600px){.avv li{grid-template-columns:1fr auto}.avv time{grid-column:1/-1}.letter{padding-left:0}.song{grid-template-columns:34px 1fr}#count{margin-left:0;width:100%}}
+
+.upd{color:var(--mute);font-size:13px;margin:10px 0 0}
+</style>
+</head>
+<body>
+<header class="pad"><svg aria-hidden="true" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMid slice" id="staff"></svg>
+<div class="wrap"><span id="season"></span><h1>Canta con noi<span>Castiglione T.se</span></h1><p>Testi, spartiti e accordi del repertorio, sempre a portata di telefono.</p></div></header>
+
+<main>
+<div class="pad"><div class="wrap">
+<section class="avv" aria-labelledby="ha"><h2 id="ha">Avvisi</h2><ul id="avvisi"><li>Caricamento…</li></ul><p class="upd" id="upd"></p>
+</section></div></div>
+
+<div class="bar pad"><div class="wrap tools">
+<input id="q" type="search" placeholder="Cerca per titolo o numero del libretto" aria-label="Cerca un canto">
+<button class="f" data-k="6" aria-pressed="false">Con accordi</button>
+<button class="f" data-k="3" aria-pressed="false">Con spartito</button>
+<button class="f" data-k="2" aria-pressed="false">Con parole</button>
+<span id="count"></span></div></div>
+
+<div class="pad"><div class="wrap" id="list"></div></div>
+</main>
+<footer class="pad"><div class="wrap">Il numero a sinistra è quello del libretto. I file si aprono da Google Drive. Per averlo come app: dal browser scegli «Aggiungi alla schermata Home».</div></footer>
+<script>
+{
+const $ = id => document.getElementById(id);
+let C = [];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url = v => !v ? '' : /^https:\/\//.test(v) ? v : /^[\w-]{20,}$/.test(v) ? 'https://drive.google.com/file/d/' + v + '/view' : '';
+const LAB = {2:'Parole',3:'Spartito',4:'Voci',5:'Originale',6:'Accordi',7:'Altri',8:'Ascolta'};
+const ORDER = [6,2,3,4,5,7,8];
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, ' ');
+const filt = new Set();
+const SHEET = '1rVg5_V6Mq4-qoyMU4SH6ejcD0IRPw2cMH57drkE-aL0';
+
+function season(){
+  const now = new Date(), Y = now.getFullYear();
+  const d = (y, m, day) => new Date(y, m - 1, day);
+  const today = d(Y, now.getMonth() + 1, now.getDate());
+  const add = (x, n) => new Date(x.getFullYear(), x.getMonth(), x.getDate() + n);
+  const easter = y => { const a = y % 19, b = Math.floor(y / 100), c = y % 100, dd = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - dd - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451); return d(y, Math.floor((h + l - 7 * m + 114) / 31), ((h + l - 7 * m + 114) % 31) + 1); };
+  const advent = y => { const x = d(y, 12, 25); return add(x, -(x.getDay() || 7) - 21); };
+  const baptism = y => { const x = d(y, 1, 6); return add(x, 7 - x.getDay()); };
+  const same = (a, b) => a.getTime() === b.getTime();
+  const E = easter(Y), A = advent(Y);
+  let s;
+  if (today >= A && today < d(Y, 12, 25)) s = same(today, add(A, 14)) ? 'rosa' : 'avvento';
+  else if (today >= d(Y, 12, 25) || today <= baptism(Y)) s = 'natale';
+  else if (today >= add(E, -46) && today < E) s = same(today, add(E, -21)) ? 'rosa' : 'quaresima';
+  else if (same(today, add(E, 49))) s = 'pentecoste';
+  else if (today >= E && today < add(E, 49)) s = 'pasqua';
+  else s = 'ordinario';
+  const P = {
+    avvento:   ['Tempo di Avvento', '#3f2259', '#4b2a6b', '#c3a6e0'],
+    quaresima: ['Tempo di Quaresima', '#3f2259', '#4b2a6b', '#c3a6e0'],
+    rosa:      [s === 'rosa' && today.getMonth() === 11 ? 'Domenica Gaudete' : 'Domenica Laetare', '#9c4a68', '#8e3d5b', '#f0a9c2'],
+    natale:    ['Tempo di Natale', '#7a5a12', '#7a5a12', '#e9cf8a'],
+    pasqua:    ['Tempo di Pasqua', '#7a5a12', '#7a5a12', '#e9cf8a'],
+    pentecoste:['Pentecoste', '#8a1c1c', '#9a2020', '#f19a8f'],
+    ordinario: ['Tempo Ordinario', '#1f5232', '#1f6138', '#8fd4a5']
+  }[s];
+  $('season').textContent = P[0];
+  const r = document.documentElement.style;
+  r.setProperty('--band', P[1]); r.setProperty('--acc-l', P[2]); r.setProperty('--acc-d', P[3]);
+}
+
+function staff(){
+  let s = '', r = 11;
+  for (let i = 0; i < 5; i++) s += `<line x1="0" x2="1200" y1="${70 + i * 14}" y2="${70 + i * 14}" stroke="#fff" stroke-opacity=".14" stroke-width="1.5"/>`;
+  for (let x = 500; x < 1200; x += 44) {
+    r = r * 16807 % 2147483647; const y = 63 + (r % 9) * 7;
+    s += `<ellipse cx="${x}" cy="${y}" rx="8" ry="6" transform="rotate(-20 ${x} ${y})" fill="#fff" fill-opacity=".22"/><line x1="${x + 7}" x2="${x + 7}" y1="${y}" y2="${y - 40}" stroke="#fff" stroke-opacity=".22" stroke-width="1.8"/>`;
+  }
+  $('staff').innerHTML = s;
+}
+
+function renderAvvisi(list){
+  $('avvisi').innerHTML = list.length ? list.map(a => `<li><time>${esc(a.d)}</time><span>${esc(a.t)}</span><span></span></li>`).join('') : '<li>Nessun avviso per ora.</li>';
+}
+
+function renderList(){
+  const q = norm($('q').value.trim());
+  const rows = C.filter(r => (!q || r.k.includes(q) || (r[1] && norm(r[1]).startsWith(q))) && [...filt].every(k => url(r[+k])));
+  let last = '', html = '';
+  for (const r of rows) {
+    const L = r.k[0].toUpperCase();
+    if (!q && L !== last) { html += `<div class="letter">${esc(L)}</div>`; last = L; }
+    const has = ORDER.some(k => url(r[k]));
+    const links = !has ? '' : ORDER.map(k => !url(r[k]) ? '<span class="gap" aria-hidden="true"></span>' : `<a${k === 7 ? ' title="Altri spartiti"' : ''} href="${esc(url(r[k]))}" target="_blank" rel="noopener">${k === 8 ? '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>' : ''}${LAB[k]}</a>`).join('');
+    html += `<div class="song"><div class="num">${esc(r[1])}</div><div class="t">${esc(r[0])}</div>${links ? `<div class="links">${links}</div>` : '<div class="none">Materiale non ancora caricato</div>'}</div>`;
+  }
+  $('list').innerHTML = html || '<p class="empty">Nessun canto trovato. Prova con meno parole o togli i filtri.</p>';
+  $('count').textContent = rows.length === C.length ? C.length + ' canti' : rows.length + ' di ' + C.length + ' canti';
+}
+
+function loadAvvisi(){
+  try { const c = JSON.parse(localStorage.getItem('avvisi') || 'null'); if (c) renderAvvisi(c); } catch (e) {}
+  window.__avvisi = res => {
+    try {
+      const rows = (res.table && res.table.rows || []).map(r => (r.c || []).map(x => x ? (x.f ?? (x.v == null ? '' : String(x.v))) : ''));
+      const list = rows.filter(r => (r[0] || r[1])).map(r => ({d: r[0] || '', t: r[1] || ''}));
+      renderAvvisi(list); $('upd').textContent = '';
+      try { localStorage.setItem('avvisi', JSON.stringify(list)); } catch (e) {}
+    } catch (e) { fail(); }
+  };
+  const fail = () => { if ($('avvisi').textContent.includes('Caricamento')) $('avvisi').innerHTML = '<li>Avvisi non disponibili senza connessione.</li>'; else $('upd').textContent = 'Senza connessione: avvisi dell\'ultima apertura.'; };
+  const s = document.createElement('script');
+  s.src = 'https://docs.google.com/spreadsheets/d/' + SHEET + '/gviz/tq?tqx=responseHandler:__avvisi&headers=1&t=' + Date.now();
+  s.onerror = fail; document.body.appendChild(s);
+}
+
+$('q').addEventListener('input', renderList);
+document.querySelectorAll('.f').forEach(b => b.addEventListener('click', () => {
+  const on = b.getAttribute('aria-pressed') !== 'true';
+  b.setAttribute('aria-pressed', on); on ? filt.add(b.dataset.k) : filt.delete(b.dataset.k); renderList();
+}));
+
+season(); staff(); loadAvvisi();
+document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--band').trim() || '#3f2259';
+fetch('canti.json').then(r => r.json()).then(d => {
+  C = d; C.forEach(r => { r.k = norm(r[0]); }); C.sort((a, b) => a.k.localeCompare(b.k, 'it')); renderList();
+}).catch(() => { $('list').innerHTML = '<p class="empty">Non riesco a caricare i canti. Controlla la connessione e riapri.</p>'; });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
