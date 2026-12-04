@@ -24,6 +24,7 @@
 :root{color-scheme:light dark;--font:Roboto,Ebrima,"Segoe UI",system-ui,sans-serif;--acc-l:#4b2a6b;--acc-d:#c3a6e0;--acc:light-dark(var(--acc-l),var(--acc-d));--bg:light-dark(#ffffff,#16121b);--ink:light-dark(#1d1a22,#efeaf3);--mute:light-dark(#6b6475,#a79fb2);--band:#3f2259;--gold:light-dark(#f6ecd2,#3a3022);--gold-ink:light-dark(#5a4212,#f0d9a6);--line:light-dark(#e8e3ee,#2d2735);--chip:light-dark(#f2edf7,#251e2d);--bar:light-dark(rgba(255,255,255,.94),rgba(22,18,27,.94))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);margin:0;overflow-x:clip}
 .pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1120px;margin:0 auto}
@@ -67,11 +68,19 @@ footer{color:var(--mute);font-size:14px;padding-block:24px 40px;border-top:1px s
 @media(max-width:600px){.avv li{grid-template-columns:1fr auto}.avv time{grid-column:1/-1}.letter{padding-left:0}.song{grid-template-columns:34px 1fr}#count{margin-left:0;width:100%}}
 
 .upd{color:var(--mute);font-size:13px;margin:10px 0 0}
+.inst{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:12px 14px;max-width:640px}
+.inst p{margin:0;flex:1 1 220px;color:#fff;font-size:15px}
+.inst b{font-weight:700}
+.inst button{font:500 15px var(--font);border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer}
+#instBtn{background:#fff;color:var(--band);border:0}
+#instNo{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.inst svg{position:static;inset:auto;display:inline;width:18px;height:18px;vertical-align:-3px;fill:none;stroke:#fff;stroke-width:2}
 </style>
 </head>
 <body>
 <header class="pad"><svg aria-hidden="true" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMid slice" id="staff"></svg>
-<div class="wrap"><span id="season"></span><h1>Canta con noi<span>Castiglione T.se</span></h1><p>Testi, spartiti e accordi del repertorio, sempre a portata di telefono.</p></div></header>
+<div class="wrap"><span id="season"></span><h1>Canta con noi<span>Castiglione T.se</span></h1><p>Testi, spartiti e accordi del repertorio, sempre a portata di telefono.</p>
+<div class="inst" id="inst" hidden><p id="instTxt">Installa <b>Canta con noi</b> sul telefono: la trovi tra le app, con la sua icona.</p><button type="button" id="instBtn">Installa l'app</button><button type="button" id="instNo">Non ora</button></div></div></header>
 
 <main>
 <div class="pad"><div class="wrap">
@@ -188,6 +197,28 @@ fetch('canti.json').then(r => r.json()).then(d => {
   C = d; C.forEach(r => { r.k = norm(r[0]); }); C.sort((a, b) => a.k.localeCompare(b.k, 'it')); renderList();
 }).catch(() => { $('list').innerHTML = '<p class="empty">Non riesco a caricare i canti. Controlla la connessione e riapri.</p>'; });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+{
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let dismissed = false; try { dismissed = (Date.now() - (+localStorage.getItem('instNo') || 0)) < 14 * 864e5; } catch (e) {}
+  let ev = null;
+  const box = $('inst');
+  const hide = () => { box.hidden = true; };
+  $('instNo').addEventListener('click', () => { hide(); try { localStorage.setItem('instNo', Date.now()); } catch (e) {} });
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault(); ev = e;
+    if (!standalone && !dismissed) box.hidden = false;
+  });
+  $('instBtn').addEventListener('click', async () => {
+    if (ev) { ev.prompt(); const r = await ev.userChoice.catch(() => null); ev = null; if (r && r.outcome === 'accepted') hide(); }
+  });
+  window.addEventListener('appinstalled', hide);
+  if (ios && !standalone && !dismissed) {
+    $('instTxt').innerHTML = 'Per averla come app: tocca <b>Condividi</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg> in Safari e poi <b>Aggiungi alla schermata Home</b>.';
+    $('instBtn').hidden = true; $('instNo').textContent = 'Ho capito';
+    box.hidden = false;
+  }
+}
 }
 </script>
 </body>
