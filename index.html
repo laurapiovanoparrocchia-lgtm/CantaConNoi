@@ -171,18 +171,24 @@ function renderList(){
 
 function loadAvvisi(){
   try { const c = JSON.parse(localStorage.getItem('avvisi') || 'null'); if (c) renderAvvisi(c); } catch (e) {}
-  window.__avvisi = res => {
-    try {
-      const rows = (res.table && res.table.rows || []).map(r => (r.c || []).map(x => x ? (x.f ?? (x.v == null ? '' : String(x.v))) : ''));
-      const list = rows.filter(r => (r[0] || r[1])).map(r => ({d: r[0] || '', t: r[1] || ''}));
-      renderAvvisi(list); $('upd').textContent = '';
-      try { localStorage.setItem('avvisi', JSON.stringify(list)); } catch (e) {}
-    } catch (e) { fail(); }
+  const show = res => {
+    const rows = (res.table && res.table.rows || []).map(r => (r.c || []).map(x => x ? (x.f ?? (x.v == null ? '' : String(x.v))) : ''));
+    const list = rows.filter(r => (r[0] || r[1])).map(r => ({d: r[0] || '', t: r[1] || ''}));
+    renderAvvisi(list); $('upd').textContent = '';
+    try { localStorage.setItem('avvisi', JSON.stringify(list)); } catch (e) {}
   };
-  const fail = () => { if ($('avvisi').textContent.includes('Caricamento')) $('avvisi').innerHTML = '<li>Avvisi non disponibili senza connessione.</li>'; else $('upd').textContent = 'Senza connessione: avvisi dell\'ultima apertura.'; };
-  const s = document.createElement('script');
-  s.src = 'https://docs.google.com/spreadsheets/d/' + SHEET + '/gviz/tq?tqx=responseHandler:__avvisi&headers=1&t=' + Date.now();
-  s.onerror = fail; document.body.appendChild(s);
+  const fail = () => { if ($('avvisi').textContent.includes('Caricamento')) $('avvisi').innerHTML = '<li>Avvisi non disponibili in questo momento. Riprova tra poco.</li>'; else $('upd').textContent = 'Avvisi dell\'ultima apertura: non riesco ad aggiornarli adesso.'; };
+  const base = 'https://docs.google.com/spreadsheets/d/' + SHEET + '/gviz/tq?headers=1&t=' + Date.now();
+  // prima una lettura anonima (senza i cookie dell'account Google), poi come riserva il caricamento come script
+  fetch(base + '&tqx=out:json', {credentials: 'omit', cache: 'no-store'})
+    .then(r => { if (!r.ok) throw 0; return r.text(); })
+    .then(t => show(JSON.parse(t.slice(t.indexOf('(') + 1, t.lastIndexOf(')')))))
+    .catch(() => {
+      window.__avvisi = res => { try { show(res); } catch (e) { fail(); } };
+      const s = document.createElement('script');
+      s.src = base + '&tqx=responseHandler:__avvisi';
+      s.onerror = fail; document.body.appendChild(s);
+    });
 }
 
 $('q').addEventListener('input', renderList);
