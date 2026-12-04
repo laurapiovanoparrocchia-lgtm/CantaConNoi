@@ -1,0 +1,9 @@
+# AVVISI DEL SITO "CANTA CON NOI"
+# Un avviso per riga, nella forma:   Quando | Testo dell'avviso
+# L'ordine delle righe è l'ordine sul sito.
+# Le righe che iniziano con # (come queste) non compaiono sul sito.
+# Se un avviso non ha data, scrivi solo il testo, senza |
+
+Lunedì 7/12/2026 | NON CI SONO LE PROVE
+Martedì 8/12/2026 | h. 11.30 S. Messa Immacolata Concezione
+Lunedì 7/12/2026 | h. 18 S. Messa della vigilia Immacolata Concezione

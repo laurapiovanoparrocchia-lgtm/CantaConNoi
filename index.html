@@ -107,7 +107,6 @@ const LAB = {2:'Parole',3:'Spartito',4:'Voci',5:'Originale',6:'Accordi',7:'Altri
 const ORDER = [6,2,3,4,5,7,8];
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, ' ');
 const filt = new Set();
-const SHEET = '1rVg5_V6Mq4-qoyMU4SH6ejcD0IRPw2cMH57drkE-aL0';
 
 function season(){
   const now = new Date(), Y = now.getFullYear();
@@ -171,24 +170,17 @@ function renderList(){
 
 function loadAvvisi(){
   try { const c = JSON.parse(localStorage.getItem('avvisi') || 'null'); if (c) renderAvvisi(c); } catch (e) {}
-  const show = res => {
-    const rows = (res.table && res.table.rows || []).map(r => (r.c || []).map(x => x ? (x.f ?? (x.v == null ? '' : String(x.v))) : ''));
-    const list = rows.filter(r => (r[0] || r[1])).map(r => ({d: r[0] || '', t: r[1] || ''}));
+  fetch('avvisi.txt', {cache: 'no-cache'}).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
+    const list = t.split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith('#')).map(l => {
+      const i = l.indexOf('|');
+      return i < 0 ? {d: '', t: l} : {d: l.slice(0, i).trim(), t: l.slice(i + 1).trim()};
+    });
     renderAvvisi(list); $('upd').textContent = '';
     try { localStorage.setItem('avvisi', JSON.stringify(list)); } catch (e) {}
-  };
-  const fail = () => { if ($('avvisi').textContent.includes('Caricamento')) $('avvisi').innerHTML = '<li>Avvisi non disponibili in questo momento. Riprova tra poco.</li>'; else $('upd').textContent = 'Avvisi dell\'ultima apertura: non riesco ad aggiornarli adesso.'; };
-  const base = 'https://docs.google.com/spreadsheets/d/' + SHEET + '/gviz/tq?headers=1&t=' + Date.now();
-  // prima una lettura anonima (senza i cookie dell'account Google), poi come riserva il caricamento come script
-  fetch(base + '&tqx=out:json', {credentials: 'omit', cache: 'no-store'})
-    .then(r => { if (!r.ok) throw 0; return r.text(); })
-    .then(t => show(JSON.parse(t.slice(t.indexOf('(') + 1, t.lastIndexOf(')')))))
-    .catch(() => {
-      window.__avvisi = res => { try { show(res); } catch (e) { fail(); } };
-      const s = document.createElement('script');
-      s.src = base + '&tqx=responseHandler:__avvisi';
-      s.onerror = fail; document.body.appendChild(s);
-    });
+  }).catch(() => {
+    if ($('avvisi').textContent.includes('Caricamento')) $('avvisi').innerHTML = '<li>Avvisi non disponibili senza connessione.</li>';
+    else $('upd').textContent = 'Senza connessione: avvisi dell\'ultima apertura.';
+  });
 }
 
 $('q').addEventListener('input', renderList);
