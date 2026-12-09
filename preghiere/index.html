@@ -1,0 +1,153 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="../icon-192.png"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<title>Turni preghiere dei fedeli</title>
+<meta name="claude:search" content="Calendario condiviso dei turni per preparare le preghiere dei fedeli tra cinque parrocchie, per tutto l'anno liturgico. Una fascia colorata mostra a chi tocca ogni domenica e festa, sotto ci sono i turni da cinque celebrazioni con lo stato di ciascuna. Simile a un planning di turnazione o a un calendario dei servizi parrocchiali.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wght@8..144,500;8..144,700&family=Roboto:wght@400;500;700&display=swap">
+<style id="css">
+/* VOICE everyday, parish volunteers, calm and clear
+   IDEA a liturgical wall calendar / sacristy duty roster, the band coloured by the current season
+   PICTURE the whole liturgical year as one ribbon of 58 celebrations coloured by parish, liturgical colour beneath, today marked
+   COLOUR white ground, ink, season colour for the header (Advent violet now), five parish hues
+   TYPE Roboto Serif display + Roboto text
+   LAYOUT laptop: header band with title and "next up" card, ribbon full width, then turns in two columns; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131318);--ink:light-dark(#1b1b24,#ececf2);--mute:light-dark(#5d5d6e,#a3a3b4);--line:light-dark(#e4e2ea,#2c2c36);--card:light-dark(#faf9fc,#1b1b22);--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+header{background:var(--season);color:var(--on);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 36px);padding-bottom:30px}
+header .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+h1{font:700 clamp(32px,5vw,50px)/1.05 'Roboto Serif',Georgia,serif;letter-spacing:-.02em;margin:0 0 10px}
+.sub{margin:0;opacity:.9;max-width:46ch}
+.next{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:16px 18px}
+.next .k{font-size:14px;opacity:.85}
+.next .n{font:700 22px/1.2 'Roboto Serif',Georgia,serif;margin:4px 0}
+.next .p{display:flex;gap:8px;align-items:center;font-weight:500}
+.ribbonband{padding-block:22px 6px}
+.rib{display:grid;gap:2px;height:84px;align-items:stretch;position:relative}
+.cell{border:0;padding:0;display:grid;grid-template-rows:1fr 8px;gap:3px;background:none;cursor:pointer;border-radius:3px}
+.cell .t{border-radius:3px 3px 0 0}
+.cell .l{border-radius:0 0 3px 3px;outline:1px solid var(--line);outline-offset:-1px}
+.cell.past{opacity:.35}
+.cell:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.months{display:grid;gap:2px;font-size:13px;color:var(--mute);margin-top:6px}
+.months span{white-space:nowrap;overflow:hidden;border-left:1px solid var(--line);padding-left:4px}
+.today{position:absolute;top:-8px;bottom:-4px;width:2px;background:var(--ink)}
+.today b{position:absolute;top:-18px;left:4px;font-size:13px;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;font:500 15px Roboto,sans-serif;cursor:pointer;min-height:40px}
+.chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.chip small{color:var(--mute);font-size:13px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
+main{padding-block:24px 40px}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:start}
+.turns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.turn{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.turn.now{box-shadow:0 0 0 2px var(--season)}
+.turn h3{margin:0;padding:12px 14px;color:#fff;font:700 17px/1.25 'Roboto Serif',Georgia,serif;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.turn h3 span{font:400 14px Roboto,sans-serif;opacity:.92;white-space:nowrap}
+.row{display:grid;grid-template-columns:4px 58px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 14px 9px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .lc{align-self:stretch}
+.row .dt{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row .dt small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.row .nm{font-size:15px;line-height:1.3}
+.row.past .nm,.row.past .dt{color:var(--mute)}
+.st{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:500 13px Roboto,sans-serif;padding:5px 10px;white-space:nowrap}
+button.st{cursor:pointer}
+.st.s1{background:#fff4d6;color:#7a5200;border-color:#f0d58a}
+.st.s2{background:#e3f4e8;color:#1d6b38;border-color:#a9dbb8}
+.row select{font:14px Roboto,sans-serif;padding:4px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);grid-column:3/5;justify-self:start}
+aside{display:grid;gap:16px;position:sticky;top:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.box h2{font:700 19px/1.25 'Roboto Serif',Georgia,serif;margin:0 0 10px}
+.box ol{margin:0;padding-left:20px}
+.box li{margin-bottom:8px}
+.tally{display:grid;gap:8px}
+.tally div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;font-size:15px}
+.bar{height:6px;border-radius:3px;grid-column:1/3}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:500 15px Roboto,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+textarea{width:100%;min-height:160px;font:14px/1.4 Roboto,sans-serif;margin-top:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px}
+.par{display:grid;grid-template-columns:12px minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center;margin-bottom:6px}
+.par input{font:15px Roboto,sans-serif;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.save{position:sticky;bottom:0;background:var(--ink);color:var(--bg);display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px);padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.save .btn{background:var(--bg);color:var(--ink)}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+@media(max-width:700px){header .in{grid-template-columns:minmax(0,1fr)}.turns{grid-template-columns:minmax(0,1fr)}.rib{height:64px}}
+</style>
+<div id="root"></div>
+<script type="application/json" id="stato">{"par":{"gas":{"nome":"Gassino","ref":"Stefania","col":"#2b59c3"},"riv":{"nome":"Rivalba","ref":"Claudia","col":"#b97f00"},"cas":{"nome":"Castagneto","ref":"Paola","col":"#0f7f81"},"cin":{"nome":"San Raffaele","ref":"Cinzia","col":"#c2410c"},"mar":{"nome":"Castiglione","ref":"Marina","col":"#7a5c3e"}},"cal":[{"d":"2026-11-29","n":"I domenica di Avvento","c":"viola","p":"gas","s":2},{"d":"2026-12-06","n":"II domenica di Avvento","c":"viola","p":"gas","s":2},{"d":"2026-12-08","n":"Immacolata Concezione","c":"bianco","p":"gas","s":2},{"d":"2026-12-13","n":"III domenica di Avvento","c":"rosa","p":"gas","s":1},{"d":"2026-12-20","n":"IV domenica di Avvento","c":"viola","p":"gas","s":0},{"d":"2026-12-25","n":"Natale del Signore","c":"bianco","p":"gas","s":0},{"d":"2026-12-27","n":"Santa Famiglia","c":"bianco","p":"gas","s":0},{"d":"2027-01-01","n":"Maria Santissima Madre di Dio","c":"bianco","p":"riv","s":0},{"d":"2027-01-03","n":"II domenica dopo Natale","c":"bianco","p":"riv","s":0},{"d":"2027-01-06","n":"Epifania del Signore","c":"bianco","p":"riv","s":0},{"d":"2027-01-10","n":"Battesimo del Signore","c":"bianco","p":"riv","s":0},{"d":"2027-01-17","n":"II domenica del Tempo Ordinario","c":"verde","p":"riv","s":0},{"d":"2027-01-24","n":"III domenica del Tempo Ordinario","c":"verde","p":"riv","s":0},{"d":"2027-01-31","n":"IV domenica del Tempo Ordinario","c":"verde","p":"riv","s":0},{"d":"2027-02-07","n":"V domenica del Tempo Ordinario","c":"verde","p":"cas","s":0},{"d":"2027-02-10","n":"Mercoledì delle Ceneri","c":"viola","p":"cas","s":0},{"d":"2027-02-14","n":"I domenica di Quaresima","c":"viola","p":"cas","s":0},{"d":"2027-02-21","n":"II domenica di Quaresima","c":"viola","p":"cas","s":0},{"d":"2027-02-28","n":"III domenica di Quaresima","c":"viola","p":"cas","s":0},{"d":"2027-03-07","n":"IV domenica di Quaresima","c":"rosa","p":"cin","s":0},{"d":"2027-03-14","n":"V domenica di Quaresima","c":"viola","p":"cin","s":0},{"d":"2027-03-21","n":"Domenica delle Palme","c":"rosso","p":"cin","s":0},{"d":"2027-03-28","n":"Pasqua di Risurrezione","c":"bianco","p":"cin","s":0},{"d":"2027-04-04","n":"II domenica di Pasqua","c":"bianco","p":"cin","s":0},{"d":"2027-04-11","n":"III domenica di Pasqua","c":"bianco","p":"mar","s":0},{"d":"2027-04-18","n":"IV domenica di Pasqua","c":"bianco","p":"mar","s":0},{"d":"2027-04-25","n":"V domenica di Pasqua","c":"bianco","p":"mar","s":0},{"d":"2027-05-02","n":"VI domenica di Pasqua","c":"bianco","p":"mar","s":0},{"d":"2027-05-09","n":"Ascensione del Signore","c":"bianco","p":"mar","s":0},{"d":"2027-05-16","n":"Pentecoste","c":"rosso","p":"gas","s":0},{"d":"2027-05-23","n":"Santissima Trinità","c":"bianco","p":"gas","s":0},{"d":"2027-05-30","n":"Corpus Domini","c":"bianco","p":"gas","s":0},{"d":"2027-06-06","n":"X domenica del Tempo Ordinario","c":"verde","p":"gas","s":0},{"d":"2027-06-13","n":"XI domenica del Tempo Ordinario","c":"verde","p":"gas","s":0},{"d":"2027-06-20","n":"XII domenica del Tempo Ordinario","c":"verde","p":"riv","s":0},{"d":"2027-06-27","n":"XIII domenica del Tempo Ordinario","c":"verde","p":"riv","s":0},{"d":"2027-07-04","n":"XIV domenica del Tempo Ordinario","c":"verde","p":"riv","s":0},{"d":"2027-07-11","n":"XV domenica del Tempo Ordinario","c":"verde","p":"riv","s":0},{"d":"2027-07-18","n":"XVI domenica del Tempo Ordinario","c":"verde","p":"riv","s":0},{"d":"2027-07-25","n":"XVII domenica del Tempo Ordinario","c":"verde","p":"cas","s":0},{"d":"2027-08-01","n":"XVIII domenica del Tempo Ordinario","c":"verde","p":"cas","s":0},{"d":"2027-08-08","n":"XIX domenica del Tempo Ordinario","c":"verde","p":"cas","s":0},{"d":"2027-08-15","n":"Assunzione della B.V. Maria","c":"bianco","p":"cas","s":0},{"d":"2027-08-22","n":"XXI domenica del Tempo Ordinario","c":"verde","p":"cas","s":0},{"d":"2027-08-29","n":"XXII domenica del Tempo Ordinario","c":"verde","p":"cin","s":0},{"d":"2027-09-05","n":"XXIII domenica del Tempo Ordinario","c":"verde","p":"cin","s":0},{"d":"2027-09-12","n":"XXIV domenica del Tempo Ordinario","c":"verde","p":"cin","s":0},{"d":"2027-09-19","n":"XXV domenica del Tempo Ordinario","c":"verde","p":"cin","s":0},{"d":"2027-09-26","n":"XXVI domenica del Tempo Ordinario","c":"verde","p":"cin","s":0},{"d":"2027-10-03","n":"XXVII domenica del Tempo Ordinario","c":"verde","p":"mar","s":0},{"d":"2027-10-10","n":"XXVIII domenica del Tempo Ordinario","c":"verde","p":"mar","s":0},{"d":"2027-10-17","n":"XXIX domenica del Tempo Ordinario","c":"verde","p":"mar","s":0},{"d":"2027-10-24","n":"XXX domenica del Tempo Ordinario","c":"verde","p":"mar","s":0},{"d":"2027-10-31","n":"XXXI domenica del Tempo Ordinario","c":"verde","p":"mar","s":0},{"d":"2027-11-01","n":"Tutti i Santi","c":"bianco","p":"gas","s":0},{"d":"2027-11-07","n":"XXXII domenica del Tempo Ordinario","c":"verde","p":"gas","s":0},{"d":"2027-11-14","n":"XXXIII domenica del Tempo Ordinario","c":"verde","p":"gas","s":0},{"d":"2027-11-21","n":"Cristo Re (XXXIV)","c":"bianco","p":"gas","s":0}]}</script>
+<script id="app">
+{
+const SRC_HEAD='<title>Turni preghiere dei fedeli<\/title>'+[...document.querySelectorAll('meta[name^="claude:"]')].map(m=>m.outerHTML).join('')+'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wght@8..144,500;8..144,700&family=Roboto:wght@400;500;700&display=swap">';
+const CSS=document.getElementById('css').textContent;
+const APP=document.getElementById('app').textContent;
+const S=JSON.parse(document.getElementById('stato').textContent);
+const LIT={viola:'#6a2c91',rosa:'#e48fb1',bianco:'#e9dfb8',verde:'#2e7d32',rosso:'#c62828'};
+const SEASON={viola:'#4a1f6e',rosa:'#4a1f6e',bianco:'#6b5313',verde:'#1f5e2a',rosso:'#8e1c1c'};
+const STL=['da preparare','in preparazione','inviata'];
+const MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const GG=['dom','lun','mar','mer','gio','ven','sab'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const t=new Date();const TODAY=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+const fd=s=>{const d=pd(s);return `${d.getDate()} ${MESI[d.getMonth()]}`};
+let filtro=null,edit=false,dirty=false,art=null,writable=false,showMsg=false;
+try{filtro=localStorage.getItem('pf-filtro')||null}catch(e){}
+const P=k=>S.par[k]||{nome:k,ref:'',col:'#888'};
+function blocks(){const b=[];S.cal.forEach((e,i)=>{const l=b[b.length-1];if(l&&l.p===e.p)l.items.push(i);else b.push({p:e.p,items:[i]})});return b}
+function nextIdx(){const i=S.cal.findIndex(e=>e.d>=TODAY);return i<0?S.cal.length-1:i}
+function msg(){const ni=nextIdx();let out='*Preghiere dei fedeli: turni*\n';blocks().forEach(b=>{const a=S.cal[b.items[0]],z=S.cal[b.items[b.items.length-1]];if(z.d<TODAY)return;out+=`\n• ${P(b.p).nome} (${P(b.p).ref}): ${fd(a.d)} → ${fd(z.d)}, ${b.items.length} celebrazioni`});out+='\n\nSi invia il file (PDF e Word) sul gruppo entro il mercoledì prima. Per scambi basta dirlo qui.';return out}
+function render(){
+  const ni=nextIdx(),nx=S.cal[ni];
+  document.documentElement.style.setProperty('--season',SEASON[nx.c]||'#333');
+  const n=S.cal.length;const ti=S.cal.findIndex(e=>e.d>=TODAY);
+  const cols=`grid-template-columns:repeat(${n},minmax(0,1fr))`;
+  let months='',last=-1,span=0;const ms=[];S.cal.forEach(e=>{const m=pd(e.d).getMonth();if(m!==last){ms.push([m,1]);last=m}else ms[ms.length-1][1]++});
+  months=ms.map(([m,c])=>`<span style="grid-column:span ${c}">${c>1?MESI[m]:''}</span>`).join('');
+  const rib=S.cal.map((e,i)=>`<button class="cell${e.d<TODAY?' past':''}" data-go="${i}" title="${esc(fd(e.d)+' · '+e.n+' · '+P(e.p).nome)}" aria-label="${esc(fd(e.d)+', '+e.n+', '+P(e.p).nome)}"><i class="t" style="background:${P(e.p).col}"></i><i class="l" style="background:${LIT[e.c]}"></i></button>`).join('');
+  const tl=ti<0?100:(ti/n*100);
+  const cnt={};S.cal.forEach(e=>{cnt[e.p]=(cnt[e.p]||0)+1});const mx=Math.max(...Object.values(cnt));
+  const keys=Object.keys(S.par);
+  const turns=blocks().map(b=>{const a=S.cal[b.items[0]],z=S.cal[b.items[b.items.length-1]];if(filtro&&b.p!==filtro)return'';const now=b.items.includes(ni);
+    return `<section class="turn${now?' now':''}" id="t${b.items[0]}"><h3 style="background:${P(b.p).col}">${esc(P(b.p).nome)}<span>${fd(a.d)} – ${fd(z.d)}</span></h3>${b.items.map(i=>{const e=S.cal[i],d=pd(e.d);
+      const stb=edit?`<button class="st s${e.s}" data-st="${i}">${STL[e.s]}</button>`:`<span class="st s${e.s}">${STL[e.s]}</span>`;
+      const sel=edit?`<select data-p="${i}" aria-label="Parrocchia">${keys.map(k=>`<option value="${k}"${k===e.p?' selected':''}>${esc(P(k).nome)}</option>`).join('')}</select>`:'';
+      return `<div class="row${e.d<TODAY?' past':''}" id="c${i}"><i class="lc" style="background:${LIT[e.c]}"></i><div class="dt">${fd(e.d)}<small>${GG[d.getDay()]}</small></div><div class="nm">${esc(e.n)}</div>${stb}${sel}</div>`}).join('')}</section>`}).join('');
+  document.getElementById('root').innerHTML=`
+<header class="wrap"><div class="in"><div><h1>Preghiere dei fedeli</h1><p class="sub">Chi le prepara, domenica per domenica, nelle cinque parrocchie. Anno liturgico B, dalla I di Avvento 2026 a Cristo Re 2027.</p></div>
+<div class="next"><div class="k">Prossima celebrazione · ${GG[pd(nx.d).getDay()]} ${fd(nx.d)}</div><div class="n">${esc(nx.n)}</div><div class="p"><span class="dot" style="background:${P(nx.p).col};outline:2px solid #fff"></span>${esc(P(nx.p).nome)} · ${esc(P(nx.p).ref)} · <span>${STL[nx.s]}</span></div></div></div></header>
+<div class="wrap ribbonband"><div class="in"><div class="rib" style="${cols}">${rib}${ti>=0?`<div class="today" style="left:${tl}%"><b>oggi</b></div>`:''}</div><div class="months" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${months}</div>
+<div class="legend" role="group" aria-label="Filtra per parrocchia"><button class="chip" data-f="" aria-pressed="${!filtro}">Tutte</button>${keys.map(k=>`<button class="chip" data-f="${k}" aria-pressed="${filtro===k}"><span class="dot" style="background:${P(k).col}"></span>${esc(P(k).nome)} <small>${esc(P(k).ref)}</small></button>`).join('')}</div></div></div>
+<main class="wrap"><div class="in grid"><div class="turns">${turns}</div>
+<aside><div class="box"><h2>Come funziona</h2><ol><li>Ogni parrocchia prepara <b>5 celebrazioni di fila</b> (domeniche e feste), poi passa alla successiva.</li><li>L'ordine è sempre lo stesso: ${keys.map(k=>esc(P(k).nome)).join(' → ')}, e si ricomincia.</li><li>Il file (PDF e Word) va sul gruppo <b>entro il mercoledì prima</b>; a chi lo chiede si manda anche via email.</li><li>Per uno scambio basta dirlo sul gruppo: si aggiorna questa pagina.</li></ol><p class="note">Il primo giro resta come già deciso: Gassino Avvento e Natale, Rivalba gennaio.</p></div>
+<div class="box"><h2>Quante a testa</h2><div class="tally">${keys.map(k=>`<div><span>${esc(P(k).nome)}</span><b>${cnt[k]||0}</b><i class="bar" style="background:${P(k).col};width:${(cnt[k]||0)/mx*100}%"></i></div>`).join('')}</div></div>
+<div class="box"><h2>Messaggio per il gruppo</h2><button class="btn ghost" id="copy">Copia i turni per WhatsApp</button><span class="note" id="cpok"></span>${showMsg?`<textarea readonly id="msgta">${esc(msg())}</textarea>`:''}</div>
+${writable?`<div class="box"><h2>Gestione</h2>${edit?`<p class="note" style="margin:0 0 10px">Tocca lo stato per cambiarlo, scegli la parrocchia sotto ogni celebrazione per uno scambio.</p>${keys.map(k=>`<div class="par"><span class="dot" style="background:${P(k).col}"></span><input data-pn="${k}" value="${esc(P(k).nome)}" aria-label="Nome parrocchia"><input data-pr="${k}" value="${esc(P(k).ref)}" aria-label="Referente"></div>`).join('')}`:''}<button class="btn${edit?' ghost':''}" id="edit">${edit?'Chiudi modifica':'Modifica turni'}</button></div>`:''}
+</aside></div></main>
+${dirty?`<div class="save"><span>Modifiche non ancora salvate</span><button class="btn" id="save">Salva per tutti</button></div>`:''}`;
+}
+function doc(){return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}<\/style><\/head><body>'+SRC_HEAD+'<style id="css">'+CSS+'<\/style><div id="root"><\/div><script type="application/json" id="stato">'+JSON.stringify(S).replace(/</g,'\\u003c')+'<\/script><script id="app">'+APP+'<\/script><\/body><\/html>'}
+document.addEventListener('click',async ev=>{const el=ev.target.closest('button');if(!el)return;
+  if(el.dataset.go!==undefined){const i=+el.dataset.go;if(filtro&&S.cal[i].p!==filtro){filtro=null;render()}const r=document.getElementById('c'+i);if(r){r.scrollIntoView({behavior:'smooth',block:'center'});r.animate?.([{background:'var(--card)'},{background:'transparent'}],{duration:1200})}return}
+  if(el.dataset.f!==undefined){filtro=el.dataset.f||null;try{localStorage.setItem('pf-filtro',filtro||'')}catch(e){}render();return}
+  if(el.dataset.st!==undefined){const e=S.cal[+el.dataset.st];e.s=(e.s+1)%3;dirty=true;render();return}
+  if(el.id==='edit'){edit=!edit;render();return}
+  if(el.id==='copy'){const m=msg();try{await navigator.clipboard.writeText(m);showMsg=false;render();document.getElementById('cpok').textContent=' Copiato.'}catch(e){showMsg=true;render();document.getElementById('msgta')?.select()}return}
+  if(el.id==='save'){el.disabled=true;el.textContent='Salvataggio…';try{await art.publish(doc())}catch(e){if(e&&e.code==='conflict')return;if(e&&['not_writer','not_granted','consent_required','capability_disabled'].includes(e.code)){writable=false;edit=false;dirty=false;render();return}el.disabled=false;el.textContent='Riprova'}}
+});
+document.addEventListener('change',ev=>{const el=ev.target;
+  if(el.dataset.p!==undefined){S.cal[+el.dataset.p].p=el.value;dirty=true;render()}
+  if(el.dataset.pn!==undefined){S.par[el.dataset.pn].nome=el.value.trim()||S.par[el.dataset.pn].nome;dirty=true;render()}
+  if(el.dataset.pr!==undefined){S.par[el.dataset.pr].ref=el.value.trim();dirty=true;render()}
+});
+render();
+const ni=nextIdx();
+(async()=>{try{art=await window.claude?.use?.('artifact');const u=await window.claude?.use?.('user');const ce=u?await u.canEdit():false;if(art&&ce){writable=true;render()}}catch(e){}})();
+}
+</script>
+
+</body></html>
