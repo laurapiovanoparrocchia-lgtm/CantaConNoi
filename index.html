@@ -41,6 +41,7 @@ h2{font:700 22px/1.2 var(--font);margin:0 0 12px;color:var(--acc)}
 .avv ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .avv li{display:grid;grid-template-columns:max-content 1fr auto;gap:12px;align-items:baseline}
 .avv time{font-weight:700;white-space:nowrap}
+.nuovo{display:inline-block;font:700 11px/1 var(--font);letter-spacing:.02em;text-transform:uppercase;background:var(--acc);color:var(--bg);border-radius:4px;padding:4px 6px;margin-right:8px;vertical-align:2px}
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:var(--bar);backdrop-filter:blur(6px);padding-block:12px;border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:3}
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -149,9 +150,14 @@ function staff(){
   $('staff').innerHTML = s;
 }
 
+// "Nuovo": avvisi comparsi dopo l'ultima apertura di questo telefono
+const keyOf = a => a.d + '|' + a.t;
+let SEEN = null; try { SEEN = JSON.parse(localStorage.getItem('avvisiVisti') || 'null'); } catch (e) {}
+const seenSet = SEEN ? new Set(SEEN) : null;
 function renderAvvisi(list){
-  $('avvisi').innerHTML = list.length ? list.map(a => `<li><time>${esc(a.d)}</time><span>${esc(a.t)}</span><span></span></li>`).join('') : '<li>Nessun avviso per ora.</li>';
+  $('avvisi').innerHTML = list.length ? list.map(a => `<li><time>${esc(a.d)}</time><span>${seenSet && !seenSet.has(keyOf(a)) ? '<span class="nuovo">Nuovo</span>' : ''}${esc(a.t)}</span><span></span></li>`).join('') : '<li>Nessun avviso per ora.</li>';
 }
+function markSeen(list){ try { localStorage.setItem('avvisiVisti', JSON.stringify(list.map(keyOf))); } catch (e) {} }
 
 function renderList(){
   const q = norm($('q').value.trim());
@@ -175,7 +181,7 @@ function loadAvvisi(){
       const i = l.indexOf('|');
       return i < 0 ? {d: '', t: l} : {d: l.slice(0, i).trim(), t: l.slice(i + 1).trim()};
     });
-    renderAvvisi(list); $('upd').textContent = '';
+    renderAvvisi(list); markSeen(list); $('upd').textContent = '';
     try { localStorage.setItem('avvisi', JSON.stringify(list)); } catch (e) {}
   }).catch(() => {
     if ($('avvisi').textContent.includes('Caricamento')) $('avvisi').innerHTML = '<li>Avvisi non disponibili senza connessione.</li>';
