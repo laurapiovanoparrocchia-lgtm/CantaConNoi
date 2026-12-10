@@ -208,10 +208,12 @@ function endDate(title){
   if (!m[3] && dt < new Date(t0.getFullYear(), t0.getMonth() - 4, t0.getDate())) dt = new Date(y + 1, +m[2] - 1, +m[1]);
   return dt;
 }
+const nk = s => norm(s).replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 function findSong(s){
-  const n = norm(s.trim());
-  if (/^\d+[ab]?$/.test(n)) return C.find(r => (r[1] || '').toLowerCase() === n);
-  return C.find(r => r.k === n) || C.find(r => r.k.startsWith(n)) || C.find(r => r.k.includes(n));
+  const n = nk(s);
+  if (/^\d+[ab]?$/.test(n.replace(/ /g, ''))) return C.find(r => (r[1] || '').toLowerCase() === n.replace(/ /g, ''));
+  C.forEach(r => { if (r.m === undefined) r.m = nk(r[0]); });
+  return C.find(r => r.m === n) || C.find(r => r.m.startsWith(n)) || C.find(r => r.m.includes(n));
 }
 function linksFor(r){
   return ORDER.filter(k => url(r[k])).map(k => `<a${k === 7 ? ' title="Altri spartiti"' : ''} href="${esc(url(r[k]))}" target="_blank" rel="noopener">${k === 8 ? '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>' : ''}${LAB[k]}</a>`).join('');
