@@ -5,15 +5,14 @@
 # Le celebrazioni passate spariscono da sole il giorno dopo l'ultima data indicata.
 # Le righe che iniziano con un solo # (come queste) non compaiono sul sito.
 
-## Messa sabato 12/12
+## Messa sabato 12/12 ore 18 – Castiglione
 Ingresso | Si accende una luce
 Salmo | Salmo del giorno | solo ritornello
 Alleluia | Alleluia cieli e terra
 Offertorio | Noi veglieremo
 Santo | Santo (Come fuoco vivo)
  | Mistero della fede
-Agnello di Dio | Agnello di Dio - titoli vari | Buttazzo
- | Esulta il cielo
+Agnello di Dio | Agnello di Dio (Buttazzo) | nuovo
 Comunione | Maranathà
 Fine | Salve Regina
 
