@@ -225,7 +225,7 @@ function renderProg(){
   const cels = PROG.filter(c => { const e = endDate(c.title); return !e || e >= t0; });
   $('progSec').hidden = !cels.length;
   $('top').classList.toggle('two', !!cels.length);
-  $('prog').innerHTML = cels.map((c, i) => `<details class="cel"><summary><span>${esc(c.title)}${i === 0 ? '<span class="prossima">Prossima</span>' : ''}</span><span class="chev" aria-hidden="true"></span></summary><ol class="pl">${c.songs.map(s => {
+  $('prog').innerHTML = cels.map((c, i) => `<details class="cel"><summary><span>${esc(c.title)}</span><span class="chev" aria-hidden="true"></span></summary><ol class="pl">${c.songs.map(s => {
     const r = C.length && s.t ? findSong(s.t) : null;
     const name = r ? r[0] : s.t, num = (r && r[1] ? `<small>n. ${esc(r[1])}</small>` : '') + (s.n ? `<em class="nota">${esc(s.n)}</em>` : '');
     const l = r ? linksFor(r) : '';
