@@ -4,6 +4,4 @@
 # Le righe che iniziano con # (come queste) non compaiono sul sito.
 # Se un avviso non ha data, scrivi solo il testo, senza |
 
-Lunedì 7/12/2026 | NON CI SONO LE PROVE
-Lunedì 7/12/2026 | h. 18 S. Messa della vigilia Immacolata Concezione
-Martedì 8/12/2026 | h. 11.30 S. Messa Immacolata Concezione
+16, 17, 18 e 21, 22, 23 dicembre | NOVENA DI NATALE: ore 17.15 Gassino – Novena; ore 18.00 Gassino – S. Messa; ore 21.00 San Raffaele Piana – Novena
