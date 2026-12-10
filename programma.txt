@@ -1,0 +1,16 @@
+# PROGRAMMA DEI CANTI DEL SITO "CANTA CON NOI"
+# Ogni celebrazione inizia con ## seguito dal titolo con la data (giorno/mese).
+# Poi un canto per riga, nella forma:   Momento | Titolo del canto | Nota
+# Momento e nota si possono lasciare vuoti. Al posto del titolo puoi scrivere il numero del libretto.
+# Le celebrazioni passate spariscono da sole il giorno dopo l'ultima data indicata.
+# Le righe che iniziano con un solo # (come queste) non compaiono sul sito.
+
+## Novena di Natale adulti – San Raffaele Piana ore 21 – 16, 17, 18, 21, 22, 23/12
+ | Si accende una luce
+ | Profezie
+Salmo | da decidere | solo ritornello
+Alleluia | Alleluia cieli e terra
+Adorazione | Pane del cielo
+Preghiere dei fedeli | Maranathà | Frisina, solo ritornello
+ | Resto con te
+Fine | Tu scendi dalle stelle

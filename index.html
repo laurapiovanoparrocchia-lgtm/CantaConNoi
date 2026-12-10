@@ -36,7 +36,29 @@ h1 span{display:block;font-weight:400;font-size:.5em;letter-spacing:0;margin-top
 #season{display:inline-block;font-weight:500;font-size:14px;background:rgba(255,255,255,.16);border-radius:999px;padding:3px 12px;margin-bottom:12px}
 header p{margin:0;color:#e4d8ef;font-size:17px}
 h2{font:700 22px/1.2 var(--font);margin:0 0 12px;color:var(--acc)}
-.avv{background:var(--gold);color:var(--gold-ink);border-radius:10px;padding:16px 18px;margin:28px 0 8px}
+.top{display:grid;gap:16px;margin:28px 0 8px;align-items:start}
+@media(min-width:900px){.top.two{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px}.top.two .avv li{grid-template-columns:1fr auto;gap:2px 12px}.top.two .avv time{grid-column:1/-1}}
+.avv{background:var(--gold);color:var(--gold-ink);border-radius:10px;padding:16px 18px}
+.prog{border:1.5px solid var(--acc);border-radius:10px;padding:16px 18px 8px}
+.cel{border-top:1px solid var(--line)}
+.cel:first-of-type{border-top:0}
+.cel>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;font:700 17px/1.3 var(--font)}
+.cel>summary::-webkit-details-marker,.ps>summary::-webkit-details-marker{display:none}
+.chev{flex:none;width:12px;height:12px;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(45deg) translate(-3px,-3px);transition:transform .15s}
+details[open]>summary .chev{transform:rotate(-135deg) translate(-3px,-3px)}
+.prossima{display:inline-block;font:700 11px/1 var(--font);text-transform:uppercase;letter-spacing:.02em;color:var(--acc);border:1.5px solid var(--acc);border-radius:4px;padding:3px 5px;margin-left:8px;vertical-align:2px}
+.pl{list-style:none;margin:0 0 12px;padding:0}
+.pl>li{border-top:1px solid var(--line)}
+.ps>summary,.pl .row{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:9px 0;cursor:pointer;list-style:none}
+.pl .row{cursor:default}
+.mom{color:var(--mute);font-size:13px;font-weight:500}
+.pt{font-weight:700}
+.pt small{font-weight:400;color:var(--mute);font-size:13px;margin-left:6px;white-space:nowrap}
+.ps .chev{width:9px;height:9px;align-self:center}
+.ps .links{margin:0 0 12px 106px}
+.miss{color:var(--mute);font-size:12px}
+.nota{display:block;font-style:normal;font-weight:400;font-size:13px;color:var(--acc);margin-top:2px}
+@media(max-width:600px){.ps>summary,.pl .row{grid-template-columns:1fr auto}.mom{grid-column:1/-1;margin-bottom:-6px}.ps .links{margin-left:0}}
 .avv h2{color:var(--gold-ink)}
 .avv ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .avv li{display:grid;grid-template-columns:max-content 1fr auto;gap:12px;align-items:baseline}
@@ -84,7 +106,8 @@ footer{color:var(--mute);font-size:14px;padding-block:24px 40px;border-top:1px s
 <div class="inst" id="inst" hidden><p id="instTxt">Installa <b>Canta con noi</b> sul telefono: la trovi tra le app, con la sua icona.</p><button type="button" id="instBtn">Installa l'app</button><button type="button" id="instNo">Non ora</button></div></div></header>
 
 <main>
-<div class="pad"><div class="wrap">
+<div class="pad"><div class="wrap top" id="top">
+<section class="prog" aria-labelledby="hp" id="progSec" hidden><h2 id="hp">Programma dei canti</h2><div id="prog"></div></section>
 <section class="avv" aria-labelledby="ha"><h2 id="ha">Avvisi</h2><ul id="avvisi"><li>Caricamento…</li></ul><p class="upd" id="upd"></p>
 </section></div></div>
 
@@ -174,6 +197,60 @@ function renderList(){
   $('count').textContent = rows.length === C.length ? C.length + ' canti' : rows.length + ' di ' + C.length + ' canti';
 }
 
+// Programma dei canti (programma.txt)
+const MESI = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+function endDate(title){
+  const m = [...title.matchAll(/(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?/g)].pop();
+  if (!m) return null;
+  const now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let y = m[3] ? (+m[3] < 100 ? 2000 + +m[3] : +m[3]) : now.getFullYear();
+  let dt = new Date(y, +m[2] - 1, +m[1]);
+  if (!m[3] && dt < new Date(t0.getFullYear(), t0.getMonth() - 4, t0.getDate())) dt = new Date(y + 1, +m[2] - 1, +m[1]);
+  return dt;
+}
+function findSong(s){
+  const n = norm(s.trim());
+  if (/^\d+[ab]?$/.test(n)) return C.find(r => (r[1] || '').toLowerCase() === n);
+  return C.find(r => r.k === n) || C.find(r => r.k.startsWith(n)) || C.find(r => r.k.includes(n));
+}
+function linksFor(r){
+  return ORDER.filter(k => url(r[k])).map(k => `<a${k === 7 ? ' title="Altri spartiti"' : ''} href="${esc(url(r[k]))}" target="_blank" rel="noopener">${k === 8 ? '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>' : ''}${LAB[k]}</a>`).join('');
+}
+let PROG = null;
+function renderProg(){
+  if (!PROG) return;
+  const now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const cels = PROG.filter(c => { const e = endDate(c.title); return !e || e >= t0; });
+  $('progSec').hidden = !cels.length;
+  $('top').classList.toggle('two', !!cels.length);
+  $('prog').innerHTML = cels.map((c, i) => `<details class="cel"${i === 0 ? ' open' : ''}><summary><span>${esc(c.title)}${i === 0 ? '<span class="prossima">Prossima</span>' : ''}</span><span class="chev" aria-hidden="true"></span></summary><ol class="pl">${c.songs.map(s => {
+    const r = C.length && s.t ? findSong(s.t) : null;
+    const name = r ? r[0] : s.t, num = (r && r[1] ? `<small>n. ${esc(r[1])}</small>` : '') + (s.n ? `<em class="nota">${esc(s.n)}</em>` : '');
+    const l = r ? linksFor(r) : '';
+    return l ? `<li><details class="ps"><summary><span class="mom">${esc(s.m)}</span><span class="pt">${esc(name)}${num}</span><span class="chev" aria-hidden="true"></span></summary><div class="links">${l}</div></details></li>`
+             : `<li><div class="row"><span class="mom">${esc(s.m)}</span><span class="pt">${esc(name)}${num}</span><span></span></div></li>`;
+  }).join('')}</ol></details>`).join('');
+}
+function parseProg(t){
+  const out = []; let cur = null;
+  for (const raw of t.split(/\r?\n/)) {
+    const l = raw.trim();
+    if (!l) continue;
+    if (l.startsWith('##')) { cur = {title: l.replace(/^#+/, '').trim(), songs: []}; out.push(cur); continue; }
+    if (l.startsWith('#') || !cur) continue;
+    const p = l.split('|').map(x => x.trim());
+    cur.songs.push(p.length < 2 ? {m: '', t: p[0], n: ''} : {m: p[0], t: p[1], n: p.slice(2).join(' | ')});
+  }
+  return out;
+}
+function loadProg(){
+  try { const c = JSON.parse(localStorage.getItem('programma') || 'null'); if (c) { PROG = c; renderProg(); } } catch (e) {}
+  fetch('programma.txt', {cache: 'no-cache'}).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
+    PROG = parseProg(t); renderProg();
+    try { localStorage.setItem('programma', JSON.stringify(PROG)); } catch (e) {}
+  }).catch(() => {});
+}
+
 function loadAvvisi(){
   try { const c = JSON.parse(localStorage.getItem('avvisi') || 'null'); if (c) renderAvvisi(c); } catch (e) {}
   fetch('avvisi.txt', {cache: 'no-cache'}).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
@@ -195,10 +272,10 @@ document.querySelectorAll('.f').forEach(b => b.addEventListener('click', () => {
   b.setAttribute('aria-pressed', on); on ? filt.add(b.dataset.k) : filt.delete(b.dataset.k); renderList();
 }));
 
-season(); staff(); loadAvvisi();
+season(); staff(); loadAvvisi(); loadProg();
 document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--band').trim() || '#3f2259';
 fetch('canti.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
-  C = d; C.forEach(r => { r.k = norm(r[0]); }); C.sort((a, b) => a.k.localeCompare(b.k, 'it')); renderList();
+  C = d; C.forEach(r => { r.k = norm(r[0]); }); C.sort((a, b) => a.k.localeCompare(b.k, 'it')); renderList(); renderProg();
 }).catch(() => { $('list').innerHTML = '<p class="empty">Non riesco a caricare i canti. Controlla la connessione e riapri.</p>'; });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 {
