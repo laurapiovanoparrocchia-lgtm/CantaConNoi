@@ -48,7 +48,6 @@ h2{font:700 22px/1.2 var(--font);margin:0 0 12px;color:var(--acc)}
 .agt strong,.avv strong{font-weight:700}
 .agt strong{color:var(--acc)}
 .top{display:grid;gap:16px;margin:20px auto 8px;align-items:start}
-@media(min-width:900px){.top.two{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px}.top.two .avv li{grid-template-columns:1fr auto;gap:2px 12px}.top.two .avv time{grid-column:1/-1}}
 .avv{background:var(--gold);color:var(--gold-ink);border-radius:10px;padding:16px 18px}
 .prog{border:1.5px solid var(--acc);border-radius:10px;padding:16px 18px 8px}
 .cel{border-top:1px solid var(--line)}
@@ -74,7 +73,6 @@ details[open]>summary .chev{transform:rotate(-135deg) translate(-3px,-3px)}
 .avv ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .avv li{display:grid;grid-template-columns:max-content 1fr auto;gap:12px;align-items:baseline}
 .avv time{font-weight:700;white-space:nowrap}
-.nuovo{display:inline-block;font:700 11px/1 var(--font);letter-spacing:.02em;text-transform:uppercase;background:var(--acc);color:var(--bg);border-radius:4px;padding:4px 6px;margin-right:8px;vertical-align:2px}
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:var(--bar);backdrop-filter:blur(6px);padding-block:12px;border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:3}
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -119,9 +117,10 @@ footer{color:var(--mute);font-size:14px;padding-block:24px 40px;border-top:1px s
 <main>
 <div class="pad"><div class="wrap"><section class="agenda" aria-labelledby="hag" id="agSec" hidden><h2 id="hag">Appuntamenti del coro</h2><ol class="ag" id="agenda"></ol></section></div></div>
 <div class="pad"><div class="wrap top" id="top">
+<section class="avv" aria-labelledby="ha"><h2 id="ha">Altri avvisi</h2><ul id="avvisi"><li>Caricamento…</li></ul><p class="upd" id="upd"></p>
+</section>
 <section class="prog" aria-labelledby="hp" id="progSec" hidden><h2 id="hp">Programma dei canti</h2><div id="prog"></div></section>
-<section class="avv" aria-labelledby="ha"><h2 id="ha">Avvisi</h2><ul id="avvisi"><li>Caricamento…</li></ul><p class="upd" id="upd"></p>
-</section></div></div>
+</div></div>
 
 <div class="bar pad"><div class="wrap tools">
 <input id="q" type="search" placeholder="Cerca per titolo o numero del libretto" aria-label="Cerca un canto">
@@ -185,26 +184,20 @@ function staff(){
   $('staff').innerHTML = s;
 }
 
-// "Nuovo": avvisi comparsi dopo l'ultima apertura di questo telefono
-const keyOf = a => a.d + '|' + a.t;
-let SEEN = null; try { SEEN = JSON.parse(localStorage.getItem('avvisiVisti') || 'null'); } catch (e) {}
-const seenSet = SEEN ? new Set(SEEN) : null;
 const GG = ['dom','lun','mar','mer','gio','ven','sab'];
 const hl = s => esc(s).replace(/\b(h\.\s?\d{1,2}(?:[.:]\d{2})?)/g, '<strong>$1</strong>');
-const NEWTAG = a => seenSet && !seenSet.has(keyOf(a)) ? '<span class="nuovo">Nuovo</span>' : '';
 function stillOn(a){ const e = endDate(a.d); if (!e) return true; const n = new Date(); return e >= new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
 function renderAgenda(list){
   list = list.filter(stillOn);
   $('agSec').hidden = !list.length;
   $('agenda').innerHTML = list.map(a => { const e = endDate(a.d);
-    return e ? `<li><div class="cal" aria-label="${esc(a.d)}"><span>${GG[e.getDay()]}</span><b>${e.getDate()}</b><span>${MESI[e.getMonth()]}</span></div><div class="agt">${NEWTAG(a)}${hl(a.t)}</div></li>`
-             : `<li class="nodate"><div class="agt">${NEWTAG(a)}<strong>${esc(a.d)}</strong> ${hl(a.t)}</div></li>`; }).join('');
+    return e ? `<li><div class="cal" aria-label="${esc(a.d)}"><span>${GG[e.getDay()]}</span><b>${e.getDate()}</b><span>${MESI[e.getMonth()]}</span></div><div class="agt">${hl(a.t)}</div></li>`
+             : `<li class="nodate"><div class="agt"><strong>${esc(a.d)}</strong> ${hl(a.t)}</div></li>`; }).join('');
 }
 function renderAvvisi(list){
   list = list.filter(stillOn);
-  $('avvisi').innerHTML = list.length ? list.map(a => `<li><time>${esc(a.d)}</time><span>${NEWTAG(a)}${hl(a.t)}</span><span></span></li>`).join('') : '<li>Nessun avviso per ora.</li>';
+  $('avvisi').innerHTML = list.length ? list.map(a => `<li><time>${esc(a.d)}</time><span>${hl(a.t)}</span><span></span></li>`).join('') : '<li>Nessun avviso per ora.</li>';
 }
-function markSeen(list){ try { localStorage.setItem('avvisiVisti', JSON.stringify(list.map(keyOf))); } catch (e) {} }
 
 function renderList(){
   const q = norm($('q').value.trim());
@@ -290,7 +283,7 @@ function loadAvvisi(){
       const i = l.indexOf('|');
       o[cur].push(i < 0 ? {d: '', t: l} : {d: l.slice(0, i).trim(), t: l.slice(i + 1).trim()});
     }
-    show(o); markSeen(o.agenda.concat(o.avvisi)); $('upd').textContent = '';
+    show(o); $('upd').textContent = '';
     try { localStorage.setItem('avvisi', JSON.stringify(o)); } catch (e) {}
   }).catch(() => {
     if ($('avvisi').textContent.includes('Caricamento')) $('avvisi').innerHTML = '<li>Avvisi non disponibili senza connessione.</li>';
