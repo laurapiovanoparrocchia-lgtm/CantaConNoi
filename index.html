@@ -66,6 +66,9 @@ details[open]>summary .chev{transform:rotate(-135deg) translate(-3px,-3px)}
 .pt small{font-weight:400;color:var(--mute);font-size:13px;margin-left:6px;white-space:nowrap}
 .ps .chev{width:9px;height:9px;align-self:center}
 .ps .links{margin:0 0 12px 106px}
+.cel-files{margin:0 0 12px}
+.links.cel-files a{background:var(--acc);color:var(--bg)}
+.links.cel-files a:hover,.links.cel-files a:focus-visible{background:var(--bg);color:var(--acc)}
 .miss{color:var(--mute);font-size:12px}
 .nota{display:block;font-style:normal;font-weight:400;font-size:13px;color:var(--acc);margin-top:2px}
 @media(max-width:600px){.ps>summary,.pl .row{grid-template-columns:1fr auto}.mom{grid-column:1/-1;margin-bottom:-6px}.ps .links{margin-left:0}}
@@ -242,7 +245,7 @@ function renderProg(){
   const cels = PROG.filter(c => { const e = endDate(c.title); return !e || e >= t0; });
   $('progSec').hidden = !cels.length;
   $('top').classList.toggle('two', !!cels.length);
-  $('prog').innerHTML = cels.map((c, i) => `<details class="cel"><summary><span>${esc(c.title)}</span><span class="chev" aria-hidden="true"></span></summary><ol class="pl">${c.songs.map(s => {
+  $('prog').innerHTML = cels.map((c, i) => `<details class="cel"><summary><span>${esc(c.title)}</span><span class="chev" aria-hidden="true"></span></summary>${(c.files || []).length ? `<div class="links cel-files">${c.files.map(x => `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.m)}</a>`).join('')}</div>` : ''}<ol class="pl">${c.songs.map(s => {
     const r = C.length && s.t ? findSong(s.t) : null;
     const name = r ? r[0] : s.t, num = (r && r[1] ? `<small>n. ${esc(r[1])}</small>` : '') + (s.n ? `<em class="nota">${esc(s.n)}</em>` : '');
     const l = r ? linksFor(r) : '';
@@ -258,6 +261,7 @@ function parseProg(t){
     if (l.startsWith('##')) { cur = {title: l.replace(/^#+/, '').trim(), songs: []}; out.push(cur); continue; }
     if (l.startsWith('#') || !cur) continue;
     const p = l.split('|').map(x => x.trim());
+    if (p.length >= 2 && /^https:\/\//.test(p[1])) { (cur.files = cur.files || []).push({m: p[0] || 'Apri', u: p[1]}); continue; }
     cur.songs.push(p.length < 2 ? {m: '', t: p[0], n: ''} : {m: p[0], t: p[1], n: p.slice(2).join(' | ')});
   }
   return out;
